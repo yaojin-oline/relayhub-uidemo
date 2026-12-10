@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#09090B">
+  <title>联枢 · 中转站管家</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('rh-plaza-theme');
+        var isLight = theme === 'light';
+        document.documentElement.classList.toggle('dark', !isLight);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isLight ? '#FAFAFA' : '#09090B');
+        if (localStorage.getItem('rh-shell-sidebar-collapsed-v1') === '1') {
+          document.documentElement.classList.add('rh-sidebar-collapsed');
+        }
+        var reduced =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || sessionStorage.getItem('ls-splash-shown-v1') === '1') {
+          document.documentElement.classList.add('ls-splash-skip');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Cg transform='rotate(-15 32 32)'%3E%3Cpath d='M 32 10 A 22 22 0 0 1 53.78 28.92 A 5.5 5.5 0 0 1 43.00 30.46 A 11 11 0 0 0 32 21 A 5.5 5.5 0 0 1 32 10 Z' fill='%2360A5FA'/%3E%3C/g%3E%3Cg transform='rotate(105 32 32)'%3E%3Cpath d='M 32 10 A 22 22 0 0 1 53.78 28.92 A 5.5 5.5 0 0 1 43.00 30.46 A 11 11 0 0 0 32 21 A 5.5 5.5 0 0 1 32 10 Z' fill='%23F4F4F5'/%3E%3C/g%3E%3Cg transform='rotate(225 32 32)'%3E%3Cpath d='M 32 10 A 22 22 0 0 1 53.78 28.92 A 5.5 5.5 0 0 1 43.00 30.46 A 11 11 0 0 0 32 21 A 5.5 5.5 0 0 1 32 10 Z' fill='%2371717A'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4' fill='%23F4F4F5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/shell.css">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<!-- 联枢 (LianShu) 开场唤起动画 · 预设：极简聚能（仅单次会话冷启动播放，避免滥用） -->
+<div id="ls-splash" role="presentation" aria-hidden="true">
+  <div class="ls-ambient"></div>
+  <div class="ls-unit">
+    <div class="ls-stage">
+      <div class="ls-halo ls-halo-1"></div>
+      <svg class="ls-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="96" height="96">
+        <g class="ls-rotor">
+          <g transform="rotate(-15 32 32)"><g class="ls-blade ls-b1"><path class="ls-fill-accent" d="M 32 10 A 22 22 0 0 1 53.78 28.92 A 5.5 5.5 0 0 1 43.00 30.46 A 11 11 0 0 0 32 21 A 5.5 5.5 0 0 1 32 10 Z"/></g></g>
+          <g transform="rotate(105 32 32)"><g class="ls-blade ls-b2"><path class="ls-fill-primary" d="M 32 10 A 22 22 0 0 1 53.78 28.92 A 5.5 5.5 0 0 1 43.00 30.46 A 11 11 0 0 0 32 21 A 5.5 5.5 0 0 1 32 10 Z"/></g></g>
+          <g transform="rotate(225 32 32)"><g class="ls-blade ls-b3"><path class="ls-fill-muted" d="M 32 10 A 22 22 0 0 1 53.78 28.92 A 5.5 5.5 0 0 1 43.00 30.46 A 11 11 0 0 0 32 21 A 5.5 5.5 0 0 1 32 10 Z"/></g></g>
+        </g>
+        <circle class="ls-core ls-fill-primary" cx="32" cy="32" r="4"/>
+      </svg>
+    </div>
+    <div class="ls-wordmark">
+      <div class="ls-title">联枢</div>
+      <div class="ls-sub">LIANSHU · RELAY HUB</div>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="rh-app ls-app-handoff">
+  <div id="rhShellHost" class="rh-shell-host"></div>
+
+  <main class="rh-main" id="rhMain">
+    <header class="rh-topbar">
+      <div class="rh-topbar-leading">
+        <button type="button" class="rh-burger-btn" id="rhBurgerBtn" aria-label="切换侧边栏" aria-expanded="true" aria-controls="rhSidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <div class="rh-topbar-titles">
+          <h1 class="rh-page-title" id="pageTitle">仪表盘</h1>
+          <p class="rh-page-sub" id="pageSub">聚合所有中转站的余额、消耗与模型价格</p>
+        </div>
+      </div>
+      <div class="rh-top-actions">
+        <button type="button" class="rh-btn ghost" id="refreshBtn" title="刷新当前页面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.34 5.66"/><path d="M20 4v7h-7"/></svg>
+          <span>刷新</span>
+        </button>
+        <button type="button" class="rh-btn icon" id="themeToggleBtn" aria-label="切换明暗主题" title="切换明暗主题"></button>
+        <button type="button" class="rh-btn accent" id="syncAllBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.66-5.66L20 8"/><path d="M20 4v4h-4M20 12a8 8 0 01-13.66 5.66L4 16"/><path d="M4 20v-4h4"/></svg>
+          <span>同步全部</span>
+        </button>
+        <button type="button" class="rh-btn primary" id="addSiteBtn">＋ 添加中转站</button>
+      </div>
+    </header>
+    <div class="rh-view" id="view" tabindex="-1"></div>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="popoverRoot"></div>
+<div id="toastRoot" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+  (function () {
+    var splash = document.getElementById('ls-splash');
+    var app = document.getElementById('app');
+    if (!splash) {
+      if (app) app.classList.add('ls-revealed');
+      return;
+    }
+    var skipped = document.documentElement.classList.contains('ls-splash-skip');
+    var finished = false;
+    function finishSplash() {
+      if (finished) return;
+      finished = true;
+      if (app) app.classList.add('ls-revealed');
+      if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    }
+    if (skipped) {
+      finishSplash();
+      return;
+    }
+    try {
+      sessionStorage.setItem('ls-splash-shown-v1', '1');
+    } catch (e) {}
+    var revealTimer = window.setTimeout(function () {
+      if (app) app.classList.add('ls-revealed');
+      if (splash) splash.style.pointerEvents = 'none';
+    }, 1720);
+    var fallbackTimer = window.setTimeout(finishSplash, 2350);
+    splash.addEventListener('animationend', function (e) {
+      if (e.target === splash) {
+        window.clearTimeout(revealTimer);
+        window.clearTimeout(fallbackTimer);
+        finishSplash();
+      }
+    });
+    splash.addEventListener('click', function () {
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(fallbackTimer);
+      finishSplash();
+    });
+  })();
+</script>
+<script src="/static/shell.js" defer></script>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
