@@ -16,6 +16,8 @@ import {
   buildSettings,
   buildSiteViews,
   buildSyncRuns,
+  buildTelemetryStatus,
+  buildUpdateLatest,
   renderSiteAvatarSvg,
 } from './mock-data.js';
 
@@ -59,6 +61,20 @@ async function handleApi(request, url) {
   }
   if (method === 'GET' && pathname === '/api/meta') {
     return ok(buildMeta());
+  }
+  if (method === 'GET' && pathname === '/api/update/latest') {
+    return jsonResponse(buildUpdateLatest());
+  }
+  if (method === 'GET' && pathname === '/api/telemetry/status') {
+    return ok(buildTelemetryStatus());
+  }
+  if (method === 'POST' && pathname === '/api/telemetry/toggle') {
+    const body = await readJsonBody(request);
+    if (body === null) return fail('请求格式错误');
+    return ok(buildTelemetryStatus({ enabled: Boolean(body.enabled) }));
+  }
+  if (method === 'POST' && pathname === '/api/telemetry/reset-id') {
+    return ok(buildTelemetryStatus({ install_id: 'demo-reset-' + Math.random().toString(16).slice(2, 10) }));
   }
 
   // Avatars

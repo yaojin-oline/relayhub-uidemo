@@ -1227,7 +1227,7 @@ export function buildSettings() {
 
 export function buildMeta() {
   return {
-    version: '1.0.0-uidemo',
+    version: '1.1.0-uidemo',
     data_dir: '/demo/ephemeral',
     db_counts: {
       sites: SITE_SEEDS.length,
@@ -1352,5 +1352,30 @@ export function buildExportData() {
     })),
     settings: buildSettings(),
     rules: DEFAULT_RULES_JSON,
+  };
+}
+
+export function buildTelemetryStatus(overrides = {}) {
+  return {
+    enabled: true,
+    install_id: 'demo-0000-4000-8000-relayhubdemo',
+    endpoint: 'https://relayhub-telemetry.workers.dev',
+    latest_version: '1.1.0',
+    min_version: '1.0.0',
+    update_required: false,
+    update_url: 'https://github.com/yaojin-oline/relayhub/releases/tag/v1.1.0',
+    domain_rules_version: 1,
+    last_beat_at: new Date(Date.now() - 18 * 60 * 1000).toISOString(),
+    ...overrides,
+  };
+}
+
+export function buildUpdateLatest() {
+  return {
+    tag_name: 'v1.1.0',
+    name: 'v1.1.0',
+    html_url: 'https://github.com/yaojin-oline/relayhub/releases/tag/v1.1.0',
+    published_at: new Date().toISOString(),
+    body: 'UI 预览模式：当前已是最新演示版本 v1.1.0。',
   };
 }

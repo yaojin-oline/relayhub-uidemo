@@ -92,6 +92,7 @@ test('Logs, analysis, settings, rules, meta, and sync-runs return valid payloads
     '/api/notifications/bindings',
     '/api/export',
     '/api/models?q=gpt',
+    '/api/telemetry/status',
   ];
 
   for (const ep of endpoints) {
@@ -140,4 +141,19 @@ test('Static assets & Plaza routing / SPA fallbacks work', async () => {
 
   const missingStatic = await req('/static/missing.js');
   assert.equal(missingStatic.status, 404);
+});
+
+test('Update check and telemetry mutation endpoints work in demo mode', async () => {
+  const upd = await req('/api/update/latest');
+  assert.equal(upd.status, 200);
+  const updBody = await upd.json();
+  assert.equal(updBody.tag_name, 'v1.1.0');
+
+  const tog = await req('/api/telemetry/toggle', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled: false }),
+  });
+  assert.equal(tog.status, 200);
+  assert.equal((await tog.json()).data.enabled, false);
 });
